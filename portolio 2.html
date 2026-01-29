@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHISH NAWANI | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --bg:#f1f5f9;          /* light grey */
+  --nav:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+  --card:#ffffff;
+  --primary:#2563eb;
+  --accent:#38bdf8;
+}
+
+/* DARK MODE */
+.dark{
+  --bg:#0f172a;
+  --nav:#111827;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --card:#1f2937;
+  --primary:#60a5fa;
+  --accent:#93c5fd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow:hidden;
+  transition:.3s;
+  position:relative;
+}
+
+/* ===== SUBTLE BACKGROUND SHAPES ===== */
+body::before,
+body::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:.25;
+  z-index:-1;
+}
+
+body::before{
+  width:380px;
+  height:380px;
+  background:var(--primary);
+  top:-120px;
+  left:-120px;
+}
+
+body::after{
+  width:420px;
+  height:420px;
+  background:var(--accent);
+  bottom:-140px;
+  right:-140px;
+}
+
+/* HEADER */
+header{
+  background:var(--nav);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  padding:18px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav h2{
+  letter-spacing:1px;
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:var(--text);
+  margin-left:26px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+nav button i{
+  color:var(--primary);
+  margin-right:6px;
+}
+
+/* SECTIONS */
+section{
+  display:none;
+  height:calc(100vh - 76px);
+  padding:90px 60px;
+}
+
+section.active{
+    gap: 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* HOME */
+#home{
+  justify-content:space-between;
+  gap:60px;
+}
+
+/* ===== STYLISH AN AVATAR ===== */
+.photo{
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  animation:pulse 2.5s infinite;
+}
+
+.photo span{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:68px;
+  font-weight:700;
+  letter-spacing:6px;
+  color:var(--primary);
+
+  box-shadow:
+    inset 0 0 0 3px rgba(37,99,235,0.2),
+    0 15px 35px rgba(37,99,235,0.35);
+}
+
+.dark .photo span{
+  background:#1f2937;
+}
+
+/* ANIMATION */
+@keyframes pulse{
+  0%{
+    box-shadow:0 0 0 0 rgba(37,99,235,0.6);
+  }
+  70%{
+    box-shadow:0 0 0 30px rgba(37,99,235,0);
+  }
+  100%{
+    box-shadow:0 0 0 0 rgba(37,99,235,0);
+  }
+}
+
+h1{
+  font-size:44px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  color:var(--muted);
+}
+
+.hero-btn{
+  margin-top:26px;
+  padding:13px 34px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:28px;
+  cursor:pointer;
+}
+
+/* CARDS */
+.card{
+  background:var(--card);
+  padding:30px;
+  border-radius:16px;
+  margin-bottom:22px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card h3 i{
+  color:var(--primary);
+  margin-right:8px;
+}
+
+.card p{
+  margin:12px 0;
+  color:var(--muted);
+}
+
+.card button{
+  margin-top:14px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* TOGGLE */
+.toggle{
+  background:none;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+  color:var(--primary);
+}
+.skills {
+    margin-top: 20px;
+    text-align: center;
+}
+.skill {
+    display: inline-block;
+    background: #1e66ff;
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 25px;
+    margin-right: 12px;
+    font-size: 15px;
+    font-weight: 500;
+
+}
+.skill:hover{
+    background: #022361;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <h2><u>ASHISH NAWANI</u></h2>
+  <div>
+    <button onclick="showSection('home')"><i class="fa-solid fa-house"></i>Home</button>
+    <button onclick="showSection('about')"><i class="fa-solid fa-user"></i>About</button>
+    <button onclick="showSection('projects')"><i class="fa-solid fa-code"></i>Projects</button>
+    <button onclick="showSection('contact')"><i class="fa-solid fa-envelope"></i>Contact</button>
+    <button class="toggle" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+  </div>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="content">
+    <h1>ASHISH NAWANI</h1>
+    <p class="subtitle">
+      <i class="fa-solid fa-graduation-cap"></i> BCA Student ·
+      <i class="fa-brands fa-js"></i> JavaScript Learner ·
+      <i class="fa-solid fa-laptop-code"></i> Web Development
+    </p>
+    <button class="hero-btn" onclick="showSection('projects')">View Projects</button>
+  </div>
+
+  <div class="photo">
+    <span>AN</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="card">
+    <h3>About Me</h3>
+    <p>
+      I am a BCA student with a strong interest in JavaScript and front-end
+      development. I focus on writing clean code and building practical,
+      professional web interfaces.
+      java javascript html
+    </p>
+  <div class="skills">
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">java</span>
+    <span class="skill">JavaScript</span>
+  </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="card">
+    <h3><i class="fa-solid fa-diagram-project"></i> Java Linked List Project</h3>
+    <p>Logic building and DOM manipulation based project.</p>
+    <a href="https://github.com/ashish2657/CPP_Projects"><button onclick="window.open('"D:\CPP\CPP\linklist_project\linklist.cpp"')">View</button></a>
+  </div>
+
+  <div class="card">
+    <h3><i class="fa-solid fa-globe"></i> Web Development Project</h3>
+    <p>Responsive website using HTML, CSS & JavaScript.</p>
+   <a href="https://github.com/ashish2657/rajasthan-project-html" ><button onclick="window.open('"E:\rajasthan project!!!\rajasthan.html"')">View</button></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="card">
+    <h3>Contact</h3>
+    <p><i class="fa-solid fa-user"></i> ASHISH NAWANI</p>
+    <p><i class="fa-solid fa-phone"></i> 820958XXXX</p>
+    <p><i class="fa-solid fa-envelope"></i> ashishnawani2@gmail.com</p>
+  </div>
+</section>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(sec=>{
+    sec.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
